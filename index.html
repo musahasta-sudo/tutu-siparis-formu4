@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tütü Etek Sipariş Formu - 23 Nisan</title>
     <style>
+        /* TEMEL CSS AYARLARI (Aynı) */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
         .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden; }
@@ -23,10 +24,14 @@
         .form-step { display: none; }
         .form-step.active { display: block; animation: fadeIn 0.3s; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .form-group { margin-bottom: 25px; }
+        
+        /* FORM GRUP AYARLARI */
+        .form-group { margin-bottom: 20px; } /* Margin biraz kısıldı ki buton arada güzel dursun */
         label { display: block; margin-bottom: 8px; color: #333; font-weight: 600; }
         input, select, textarea { width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1em; transition: all 0.3s; }
         input:focus, select:focus, textarea:focus { outline: none; border-color: #f5576c; }
+        
+        /* ÇOCUK EKLEME VE DİĞER STİLLER */
         .child-entry { display: grid; grid-template-columns: 2fr 1fr auto; gap: 10px; margin-bottom: 10px; align-items: center; background: #f8f9fa; padding: 10px; border-radius: 8px; }
         .add-child-btn { background: #3498db; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 10px; }
         .color-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
@@ -38,7 +43,9 @@
         .price-display .price { font-size: 2em; font-weight: bold; color: #2d3436; }
         .summary-card { background: #f8f9fa; padding: 20px; border-radius: 12px; }
         .summary-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e0e0e0; font-size: 0.95em; }
-        .summary-row.total { border-bottom: none; font-weight: bold; font-size: 1.2em; color: #f5576c; margin-top: 10px; }
+        .summary-row.subtotal { font-weight: 600; color: #666; margin-top: 10px; border-top: 2px solid #e0e0e0; padding-top: 10px; }
+        .summary-row.shipping { color: #d63031; font-weight: 600; }
+        .summary-row.total { border-bottom: none; font-weight: bold; font-size: 1.4em; color: #f5576c; margin-top: 5px; padding-top: 10px; border-top: 2px dashed #f5576c; }
         .button-group { display: flex; gap: 10px; margin-top: 25px; }
         button { flex: 1; padding: 15px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; }
         .btn-primary { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
@@ -47,6 +54,42 @@
         .whatsapp-btn { background: #25D366; color: white; text-decoration: none; padding: 15px; border-radius: 8px; display: block; text-align: center; margin-top: 15px; font-weight: 600; }
         .error-message { background: #ffe0e0; color: #d63031; padding: 12px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #d63031; display: none; }
         .required { color: #d63031; }
+
+        /* YENİ MİNİMAL BUTON STİLİ */
+        .size-chart-wrapper {
+            text-align: right;
+            margin-top: -15px; /* Üstteki inputa yaklaştır */
+            margin-bottom: 5px; /* Alttaki inputtan ayır */
+            padding-right: 2px;
+        }
+
+        .size-chart-btn { 
+            background: #6c5ce7; 
+            color: white; 
+            padding: 3px 10px; /* Çok küçük iç boşluk */
+            border-radius: 10px; 
+            font-size: 0.7em; /* Çok küçük yazı */
+            font-weight: 600;
+            border: none; 
+            cursor: pointer; 
+            display: inline-block; 
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .size-chart-btn:hover { transform: translateY(-1px); background: #5649c0; box-shadow: 0 4px 6px rgba(0,0,0,0.15); }
+        
+        /* Modal Stilleri */
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); backdrop-filter: blur(3px); }
+        .modal-content { background-color: #fefefe; margin: 10% auto; padding: 25px; border: 1px solid #888; width: 90%; max-width: 500px; border-radius: 15px; position: relative; animation: slideDown 0.4s; }
+        @keyframes slideDown { from {top: -50px; opacity: 0;} to {top: 10%; opacity: 1;} }
+        .close-modal { position: absolute; top: 10px; right: 20px; color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close-modal:hover { color: #f5576c; }
+        .size-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.9em; }
+        .size-table th { background: #f8f9fa; color: #333; font-weight: bold; padding: 10px; border: 1px solid #ddd; }
+        .size-table td { padding: 8px; border: 1px solid #ddd; text-align: center; }
+        .size-table tr:nth-child(even) { background-color: #fff5f7; }
+        .lcw-note { background: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 0.9em; display: flex; align-items: center; gap: 10px; }
+
         @media (max-width: 600px) { .color-grid { grid-template-columns: repeat(2, 1fr); } }
     </style>
 </head>
@@ -65,6 +108,42 @@
             <div class="progress-step" id="progress5"><div class="progress-circle">5</div><div class="progress-label">Özet</div></div>
         </div>
 
+        <div id="sizeModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="toggleModal(false)">&times;</span>
+                <h2 style="color: #6c5ce7; margin-bottom: 10px;">📏 Beden & Ölçü Tablosu</h2>
+                
+                <div class="lcw-note">
+                    <span style="font-size: 1.5em;">⚠️</span>
+                    <div>
+                        <strong>Önemli Not:</strong> Bodylerimiz <u>LC Waikiki</u> mağazasından temin edilmektedir. Sipariş verirken lütfen LCW kalıplarını baz alınız.
+                    </div>
+                </div>
+
+                <table class="size-table">
+                    <thead>
+                        <tr>
+                            <th>Yaş</th>
+                            <th>Boy (cm)</th>
+                            <th>Etek Boyu (cm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>3-4 Yaş</td><td>98-104</td><td>27 cm</td></tr>
+                        <tr><td>4-5 Yaş</td><td>104-110</td><td>29 cm</td></tr>
+                        <tr><td>5-6 Yaş</td><td>110-116</td><td>31 cm</td></tr>
+                        <tr><td>6-7 Yaş</td><td>116-122</td><td>33 cm</td></tr>
+                        <tr><td>7-8 Yaş</td><td>122-128</td><td>35 cm</td></tr>
+                        <tr><td>8-9 Yaş</td><td>128-134</td><td>37 cm</td></tr>
+                        <tr><td>9-10 Yaş</td><td>134-140</td><td>39 cm</td></tr>
+                        <tr><td>10-11 Yaş</td><td>140-146</td><td>41 cm</td></tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 0.8em; color: #666; margin-top: 10px; text-align: center;">* Etek boyları tülün kabarıklığına göre ±2cm değişebilir.</p>
+                <button class="btn-primary" style="margin-top: 15px; width: 100%;" onclick="toggleModal(false)">Anladım, Kapat</button>
+            </div>
+        </div>
+
         <div class="form-content">
             <div class="error-message" id="errorMessage"></div>
 
@@ -80,8 +159,13 @@
                         <option value="Sadece Body">Sadece Body</option>
                     </select>
                 </div>
+
+                <div class="size-chart-wrapper">
+                    <button type="button" class="size-chart-btn" onclick="toggleModal(true)">📏 Beden Tablosu</button>
+                </div>
+                
                 <div class="form-group" id="ageGroupField">
-                    <label>Yaş Grubu (Hesaplama İçin) <span class="required">*</span></label>
+                    <label>Yaş Grubu <span class="required">*</span></label>
                     <select id="ageGroup">
                         <option value="">Seçiniz...</option>
                         <option value="3-4">3-4 Yaş</option><option value="4-5">4-5 Yaş</option><option value="5-6">5-6 Yaş</option><option value="6-7">6-7 Yaş</option><option value="7-8">7-8 Yaş</option><option value="8-9">8-9 Yaş</option><option value="9-10">9-10 Yaş</option><option value="10-11">10-11 Yaş</option>
@@ -92,7 +176,8 @@
                     <input type="number" id="quantity" min="1" value="1">
                 </div>
                 <div class="price-display" id="priceDisplay" style="display:none;">
-                    <h3>Toplam Tutar: <span id="totalPrice">0 ₺</span></h3>
+                    <h3>Ürün Tutarı: <span id="totalPrice">0 ₺</span></h3>
+                    <p style="font-size: 0.8em; color: #666;">(Kargo son adımda eklenecektir)</p>
                 </div>
                 <div class="button-group">
                     <button class="btn-primary" onclick="goToStep(2)">İleri →</button>
@@ -209,7 +294,8 @@
 
     <script>
         let currentStep = 1;
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzG653O3UM6oqceGIkThz2f51JseYgd8HeuQTpCY7uclyGyT6_c2xaex9yZIqlOSuEwDw/exec'; // <--- BURAYI UNUTMA
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzG653O3UM6oqceGIkThz2f51JseYgd8HeuQTpCY7uclyGyT6_c2xaex9yZIqlOSuEwDw/exec';
+        const SHIPPING_COST = 350;
 
         const crownImages = {
             "Bebe Mavisi Çiçekli Taç": "https://i.imgur.com/OP277EA.jpeg", "Pembe Lila Yeşil Çiçekli Taç": "https://i.imgur.com/GkEXczQ.jpeg",
@@ -241,6 +327,17 @@
             Object.values(crownImages).forEach(url => { const img = new Image(); img.src = url; });
         }
 
+        function toggleModal(show) {
+            document.getElementById('sizeModal').style.display = show ? 'block' : 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('sizeModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
         function calculatePrice() {
             const type = document.getElementById('productType').value;
             const age = document.getElementById('ageGroup').value;
@@ -254,6 +351,8 @@
             } else if (type && age) {
                 ageField.style.display = 'block';
                 total = prices[type][age] * qty;
+            } else if (type) {
+                 ageField.style.display = 'block';
             }
 
             if(total > 0) {
@@ -315,18 +414,16 @@
             error.style.display = 'none';
             const type = document.getElementById('productType').value;
 
-            // Step 1 Validation
             if (step === 2 && currentStep === 1) {
                 if (!type) { error.textContent = "Lütfen bir ürün seçin!"; error.style.display = 'block'; return; }
                 const skipList = ['Sadece Tütü', 'Tütü + Taç', 'Sadece Taç', 'Sadece Body'];
-                if (skipList.includes(type)) { goToStep(3); return; }
-                
                 const qty = document.getElementById('quantity').value;
                 document.getElementById('childrenList').innerHTML = '';
                 for(let i=0; i<qty; i++) addChildEntry();
+                
+                if (skipList.includes(type)) { goToStep(3); return; }
             }
 
-            // Step 3 Validation
             if (step === 4 && currentStep === 3) {
                 if (type !== 'Sadece Body' && type !== 'Sadece Taç') {
                     if (!document.querySelector('input[name="color"]:checked')) {
@@ -342,12 +439,11 @@
                 }
             }
 
-            // Step 4 Validation (En Çok Burası Hata Veriyordu)
             if (step === 5 && currentStep === 4) {
                 if (!document.getElementById('customerName').value || !document.getElementById('phone').value || !document.getElementById('school').value || !document.getElementById('address').value) {
                     error.textContent = "Lütfen tüm yıldızlı alanları doldurun!"; error.style.display = 'block'; return;
                 }
-                showSummary(); // Geçiş onaylanırsa özeti hazırla
+                showSummary(); 
             }
 
             if (step === 3 && type === 'Sadece Taç') {
@@ -362,7 +458,6 @@
             document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
             document.getElementById('step' + step).classList.add('active');
             
-            // Progress Bar Update
             document.querySelectorAll('.progress-step').forEach((s, idx) => {
                 if (idx + 1 < step) s.classList.add('completed');
                 if (idx + 1 === step) s.classList.add('active'); else s.classList.remove('active');
@@ -382,6 +477,11 @@
             const color = document.querySelector('input[name="color"]:checked')?.value || 'N/A';
             const crown = document.querySelector('input[name="crownModel"]:checked')?.value || 'N/A';
             
+            let productTotalStr = document.getElementById('totalPrice').textContent;
+            let productTotalVal = parseInt(productTotalStr.replace(/[^0-9]/g, ''));
+            
+            let grandTotal = productTotalVal + SHIPPING_COST;
+
             let html = `<h3>Sipariş Özeti</h3><hr style="margin:10px 0;">`;
             html += `<div class="summary-row"><span>Müşteri:</span><span>${document.getElementById('customerName').value}</span></div>`;
             html += `<div class="summary-row"><span>Ürün:</span><span>${type}</span></div>`;
@@ -389,7 +489,6 @@
             if (type.includes('Taç')) html += `<div class="summary-row"><span>Taç:</span><span>${crown}</span></div>`;
             html += `<div class="summary-row"><span>Adet:</span><span>${document.getElementById('quantity').value}</span></div>`;
             
-            // Çocuk Listesi
             let children = "";
             document.querySelectorAll('.child-entry').forEach(entry => {
                 const name = entry.querySelector('.c-name').value;
@@ -398,7 +497,10 @@
             });
             if(children) html += `<div class="summary-row"><span>Çocuklar:</span><span>${children.slice(0, -2)}</span></div>`;
 
-            html += `<div class="summary-row total"><span>TOPLAM:</span><span>${document.getElementById('totalPrice').textContent}</span></div>`;
+            html += `<div class="summary-row subtotal"><span>Ürün Toplamı:</span><span>${productTotalVal.toLocaleString('tr-TR')} ₺</span></div>`;
+            html += `<div class="summary-row shipping"><span>+ Kargo Ücreti:</span><span>${SHIPPING_COST} ₺</span></div>`;
+            html += `<div class="summary-row total"><span>GENEL TOPLAM:</span><span id="grandTotalDisplay">${grandTotal.toLocaleString('tr-TR')} ₺</span></div>`;
+            
             summaryDiv.innerHTML = html;
         }
 
@@ -415,6 +517,8 @@
                 if(name) childrenDetails += `${name} (${age}), `;
             });
 
+            const grandTotalText = document.getElementById('grandTotalDisplay').textContent;
+
             const orderData = {
                 orderNo: orderNo,
                 customerName: document.getElementById('customerName').value,
@@ -425,20 +529,18 @@
                 color: document.querySelector('input[name="color"]:checked')?.value || "",
                 crown: document.querySelector('input[name="crownModel"]:checked')?.value || "",
                 quantity: document.getElementById('quantity').value,
-                totalPrice: document.getElementById('totalPrice').textContent,
+                totalPrice: grandTotalText, 
                 childrenList: childrenDetails
             };
 
             try {
-                // Apps Script'e Gönder
                 await fetch(SCRIPT_URL, {
                     method: 'POST',
                     mode: 'no-cors',
                     body: JSON.stringify(orderData)
                 });
 
-                // WhatsApp Mesajı
-                let msg = `*YENİ SİPARİŞ (${orderNo})*\n*Müşteri:* ${orderData.customerName}\n*Ürün:* ${orderData.productType}\n*Renk:* ${orderData.color}\n*Taç:* ${orderData.crown}\n*Adet:* ${orderData.quantity}\n*Tutar:* ${orderData.totalPrice}\n*Adres:* ${orderData.address}`;
+                let msg = `*YENİ SİPARİŞ (${orderNo})*\n*Müşteri:* ${orderData.customerName}\n*Ürün:* ${orderData.productType}\n*Renk:* ${orderData.color}\n*Taç:* ${orderData.crown}\n*Adet:* ${orderData.quantity}\n\n*GENEL TOPLAM (Kargo Dahil): ${orderData.totalPrice}*\n\n*Adres:* ${orderData.address}`;
                 document.getElementById('whatsappBtn').href = "https://wa.me/?text=" + encodeURIComponent(msg);
                 document.getElementById('orderNoText').textContent = "Sipariş No: " + orderNo;
                 goToStep(6);
